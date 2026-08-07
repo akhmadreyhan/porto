@@ -10,8 +10,8 @@
   --ink: #131210;
   --muted: #6E6A62;
   --line: #E6E2DA;
-  --ember: #FF4D00;
-  --ember-deep: #E64300;
+  --ember: #0E7A4E;      /* forest green (name kept for compatibility) */
+  --ember-deep: #0B6340; /* darker shade for hover states */
 
   --mint: #DBF2DC;
   --lemon: #F8ECBE;
@@ -131,13 +131,35 @@ section { scroll-margin-top: 110px; }
   transform: rotate(-3deg);
 }
 .hero-photo {
+  position: relative;
   width: 116px;
   height: 116px;
   border-radius: 50%;
   background-size: cover;
   background-position: 50% 22%;
   border: 3px solid var(--ink);
-  box-shadow: 6px 6px 0 var(--ember);
+}
+/* eyeball peeking from behind the photo (replaces the old solid shadow).
+   Base spot is flush behind the photo; JS slides it out on load and
+   sways it toward the cursor. The transform below is the no-JS fallback. */
+.eye.hero-eye {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 122px;
+  height: 122px;
+  margin: 0;
+  z-index: -1;
+  transform: translate(32px, 8px);
+}
+/* its pupil slowly glances into the visible crescent on page load */
+.hero-eye .eye-pupil { animation: hero-look 7s ease-in-out infinite; }
+@keyframes hero-look {
+  0%, 100% { transform: translate(6px, 2px); }
+  16%      { transform: translate(31px, 6px); }
+  36%      { transform: translate(26px, 16px); }
+  55%      { transform: translate(8px, 2px); }
+  76%      { transform: translate(31px, 12px); }
 }
 .hero-badge {
   position: absolute;
@@ -307,6 +329,17 @@ section { scroll-margin-top: 110px; }
   transition: transform .2s ease;
 }
 .now-arrow:hover { transform: translateX(6px); }
+
+/* ===== Section divider (small squiggle between sections) ===== */
+.divider {
+  text-align: center;
+  line-height: 0;
+  color: var(--ember);
+  margin: -16px 0; /* sits inside the sections' existing padding, adds no height */
+}
+.divider svg { width: 84px; height: 12px; display: inline-block; overflow: hidden; }
+.divider path { animation: wave-slide 2.6s linear infinite; }
+@keyframes wave-slide { to { transform: translateX(-20px); } }
 
 /* ===== Generic section ===== */
 .section {
@@ -626,6 +659,37 @@ section { scroll-margin-top: 110px; }
   white-space: nowrap;
   user-select: none;
 }
+
+/* ===== Animated eye (footer wordmark accent) ===== */
+.eye {
+  display: inline-block;
+  width: .72em;
+  height: .72em;
+  margin-left: .06em;
+  vertical-align: -0.08em;
+}
+.eye svg { display: block; width: 100%; height: 100%; }
+.eye-lid {
+  transform-origin: 50% 50%;
+  animation: blink 4.8s ease-in-out infinite;
+}
+@keyframes blink {
+  0%, 91%, 100% { transform: scaleY(1); }
+  94%           { transform: scaleY(.06); }
+  97%           { transform: scaleY(1); }
+}
+.eye-pupil {
+  transform-origin: 50% 50%;
+  transition: transform .14s ease-out;
+  animation: look-around 7s ease-in-out infinite; /* idle wander — JS stops it on first mousemove */
+}
+@keyframes look-around {
+  0%, 100% { transform: translate(0, 0); }
+  18%      { transform: translate(20px, -8px); }
+  38%      { transform: translate(-18px, 6px); }
+  58%      { transform: translate(10px, 16px); }
+  78%      { transform: translate(-14px, -14px); }
+}
 .footer-base {
   display: flex;
   justify-content: space-between;
@@ -662,6 +726,8 @@ section { scroll-margin-top: 110px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .spark { animation: none; }
+  .eye-lid, .eye-pupil { animation: none; transition: none; }
+  .divider path { animation: none; }
   .mq { overflow-x: auto; }
   .mq-track { animation: none; }
   .btn, .mq-track .mq-card, .xp-card, .review-card,

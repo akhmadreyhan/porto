@@ -28,6 +28,12 @@
   <!-- ===== HERO ===== -->
   <section class="hero">
     <div class="hero-avatar">
+      <span class="eye hero-eye" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false">
+        <g class="eye-lid">
+          <circle cx="50" cy="50" r="48" fill="var(--ember)"/>
+          <circle class="eye-pupil" cx="50" cy="50" r="17" fill="var(--paper)"/>
+        </g>
+      </svg></span>
       <div class="hero-photo photo" role="img" aria-label="Portrait of Akhmad Reyhan Rustani"></div>
       <span class="hero-badge">open to work</span>
     </div>
@@ -138,6 +144,8 @@
     </div>
   </section>
 
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 84 12" focusable="false"><path d="M2 6 Q 7 1 12 6 T 22 6 T 32 6 T 42 6 T 52 6 T 62 6 T 72 6 T 82 6 T 92 6 T 102 6 T 112 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+
   <!-- ===== EEDUCATION ===== -->
   <section class="section" id="campus">
     <div class="section-head">
@@ -170,6 +178,8 @@
       </article>
     </div>
   </section>
+
+  <div class="divider" aria-hidden="true"><svg viewBox="0 0 84 12" focusable="false"><path d="M2 6 Q 7 1 12 6 T 22 6 T 32 6 T 42 6 T 52 6 T 62 6 T 72 6 T 82 6 T 92 6 T 102 6 T 112 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
 
   <!-- ===== CERTIFICATES ===== -->
   <section class="section" id="certificates">
@@ -220,7 +230,7 @@
   <!-- ===== FOOTER ===== -->
   <footer class="footer" id="contact">
     <div class="footer-inner">
-      <p class="footer-lead">A Data Science graduate from UTY, based in Bogor — open to AI/ML roles and problems worth losing sleep over.</p>
+      <p class="footer-lead">Interested? let me know!</p>
       <a class="btn btn-ember footer-mail" href="mailto:akhmadreyhan123@gmail.com">akhmadreyhan123@gmail.com</a>
 
       <div class="footer-cols">
@@ -235,11 +245,16 @@
           <span class="footer-label">ELSEWHERE</span>
           <a href="https://www.linkedin.com/in/akhmadreyhan/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a href="mailto:akhmadreyhan123@gmail.com">Email</a>
-          <a href="https://wa.me/628973514545" target="_blank" rel="noopener">+62 897-3514-545</a>
+          <a href="https://wa.me/628973514545" target="_blank" rel="noopener">Whatsapp ↗</a>
         </div>
       </div>
 
-      <div class="footer-wordmark" aria-hidden="true">feel free to  <br> contact me.<span class="spark">✳</span></div>
+      <div class="footer-wordmark" aria-hidden="true">thank you, and <br> good <span id="greeting">morning</span>.<span class="eye"><svg viewBox="0 0 100 100" focusable="false">
+        <g class="eye-lid">
+          <circle cx="50" cy="50" r="48" fill="var(--ember)"/>
+          <circle class="eye-pupil" cx="50" cy="50" r="17" fill="var(--paper)"/>
+        </g>
+      </svg></span></div>
       <div class="footer-base">
         <span>© 2026 Akhmad Reyhan Rustani — Bogor, Indonesia</span>
       </div>
@@ -247,5 +262,68 @@
   </footer>
 
 </main>
+
+<script>
+// Time-of-day greeting: 05-10 morning · 11-18 afternoon · 19-04 night
+(function () {
+  var h = new Date().getHours();
+  var word = (h >= 5 && h <= 10) ? 'morning'
+           : (h >= 11 && h <= 18) ? 'afternoon'
+           : 'night';
+  document.getElementById('greeting').textContent = word;
+})();
+
+// Hero eyeball: starts flush behind the photo, slides out on load,
+// then keeps drifting toward the cursor
+(function () {
+  var ball = document.querySelector('.hero-eye');
+  if (!ball) return;
+  var BASE = { x: 32, y: 8 };   // resting offset (matches the CSS fallback)
+  var SWAY = 14;                // how far it drifts toward the cursor
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return; // fallback transform in CSS already puts it at rest
+  }
+  var target = { x: 0, y: 0 };
+  var cur = { x: 0, y: 0 };
+  ball.style.transform = 'translate(0px, 0px)'; // start aligned with the photo
+  setTimeout(function () { target.x = BASE.x; target.y = BASE.y; }, 600);
+  window.addEventListener('mousemove', function (e) {
+    var r = ball.getBoundingClientRect();
+    var dx = e.clientX - (r.left + r.width / 2);
+    var dy = e.clientY - (r.top + r.height / 2);
+    var dist = Math.hypot(dx, dy) || 1;
+    var reach = Math.min(1, dist / 480);
+    target.x = BASE.x + (dx / dist) * SWAY * reach;
+    target.y = BASE.y + (dy / dist) * SWAY * reach;
+  }, { passive: true });
+  (function tick() {
+    cur.x += (target.x - cur.x) * 0.07;
+    cur.y += (target.y - cur.y) * 0.07;
+    ball.style.transform = 'translate(' + cur.x + 'px, ' + cur.y + 'px)';
+    requestAnimationFrame(tick);
+  })();
+})();
+
+// Eyes follow the cursor (pupil stays inside the eyeball)
+(function () {
+  var eyes = document.querySelectorAll('.eye');
+  if (!eyes.length) return;
+  var MAX = 26; // max pupil travel, in SVG viewBox units (eye r=48, pupil r=17)
+  window.addEventListener('mousemove', function (e) {
+    eyes.forEach(function (eye) {
+      var pupil = eye.querySelector('.eye-pupil');
+      if (!pupil) return;
+      pupil.style.animation = 'none'; // stop idle wander once a real cursor shows up
+      var r = eye.getBoundingClientRect();
+      var dx = e.clientX - (r.left + r.width / 2);
+      var dy = e.clientY - (r.top + r.height / 2);
+      var dist = Math.hypot(dx, dy) || 1;
+      var reach = Math.min(1, dist / 240); // look harder the closer the cursor is
+      pupil.style.transform =
+        'translate(' + (dx / dist) * MAX * reach + 'px,' + (dy / dist) * MAX * reach + 'px)';
+    });
+  }, { passive: true });
+})();
+</script>
 </body>
 </html>
