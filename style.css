@@ -427,15 +427,17 @@ section { scroll-margin-top: 110px; }
   color: var(--muted);
 }
 
-/* ===== Campus masonry (review-style cards) ===== */
-.masonry { columns: 2; column-gap: 20px; }
+/* ===== Campus grid (review-style cards, equal height) ===== */
+.masonry {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
 .review-card {
-  break-inside: avoid;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 26px;
-  margin-bottom: 20px;
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .review-card:hover {
@@ -485,10 +487,10 @@ section { scroll-margin-top: 110px; }
   gap: 20px;
 }
 .cert-card {
+  position: relative;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
   transition: transform .2s ease, box-shadow .2s ease;
 }
 .cert-card:hover {
@@ -499,6 +501,7 @@ section { scroll-margin-top: 110px; }
   height: 108px;
   display: grid;
   place-items: center;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
 }
 .cert-top .glyph { font-size: 2.4rem; }
 .cert-body { padding: 22px; }
@@ -518,6 +521,46 @@ section { scroll-margin-top: 110px; }
   margin: 8px 0 10px;
 }
 .cert-body p { font-size: 0.92rem; color: var(--muted); }
+
+/* Hover preview — certificate image floats above the card */
+.cert-preview {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 14px);
+  width: min(380px, 82vw);
+  margin: 0;
+  transform: translateX(-50%) rotate(-2deg) scale(.94);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 40;
+  transition: opacity .22s ease, transform .22s ease, visibility .22s;
+}
+.cert-preview img {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 28px 60px -18px rgba(19, 18, 16, .45);
+}
+.cert-card:hover .cert-preview,
+.cert-card:focus-visible .cert-preview {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) rotate(-2deg) scale(1);
+}
+/* keep the preview from sliding off-screen on the outer columns */
+.cert-grid .cert-card:first-child .cert-preview { left: 0; transform: translateX(0) rotate(-2deg) scale(.94); }
+.cert-grid .cert-card:first-child:hover .cert-preview,
+.cert-grid .cert-card:first-child:focus-visible .cert-preview { transform: translateX(0) rotate(-2deg) scale(1); }
+.cert-grid .cert-card:last-child .cert-preview { left: auto; right: 0; transform: translateX(0) rotate(2deg) scale(.94); }
+.cert-grid .cert-card:last-child:hover .cert-preview,
+.cert-grid .cert-card:last-child:focus-visible .cert-preview { transform: translateX(0) rotate(2deg) scale(1); }
+/* no hover on touch devices — skip the preview entirely */
+@media (hover: none) {
+  .cert-preview { display: none; }
+}
 
 /* ===== Footer ===== */
 .footer {
@@ -591,7 +634,7 @@ section { scroll-margin-top: 110px; }
 @media (max-width: 720px) {
   .nav-links { display: none; }
   .hero { padding-top: 64px; }
-  .masonry { columns: 1; }
+  .masonry { grid-template-columns: 1fr; }
   .xp-card { grid-template-columns: 1fr; gap: 18px; padding: 24px; }
   .xp-card .mono-tile { width: 64px; height: 64px; border-radius: 18px; font-size: 1rem; }
   .logo-strip { flex-wrap: wrap; }
@@ -606,7 +649,7 @@ section { scroll-margin-top: 110px; }
   .mq { overflow-x: auto; }
   .mq-track { animation: none; }
   .btn, .mq-track .mq-card, .xp-card, .review-card,
-  .cert-card, .now-arrow, .logo-strip .mono-tile { transition: none; }
+  .cert-card, .cert-preview, .now-arrow, .logo-strip .mono-tile { transition: none; }
 }
 
 /* ===== Embedded portrait (single copy, reused everywhere) ===== */
