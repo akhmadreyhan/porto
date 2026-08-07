@@ -557,9 +557,25 @@ section { scroll-margin-top: 110px; }
 .cert-grid .cert-card:last-child .cert-preview { left: auto; right: 0; transform: translateX(0) rotate(2deg) scale(.94); }
 .cert-grid .cert-card:last-child:hover .cert-preview,
 .cert-grid .cert-card:last-child:focus-visible .cert-preview { transform: translateX(0) rotate(2deg) scale(1); }
-/* no hover on touch devices — skip the preview entirely */
+/* touch devices have no hover — tap the card instead:
+   preview floats above the card (same look as desktop hover),
+   tap elsewhere to close */
 @media (hover: none) {
-  .cert-preview { display: none; }
+  .cert-card:focus .cert-preview {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) rotate(-2deg) scale(1);
+  }
+  .cert-grid .cert-card:first-child:focus .cert-preview {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) rotate(-2deg) scale(1);
+  }
+  .cert-grid .cert-card:last-child:focus .cert-preview {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0) rotate(2deg) scale(1);
+  }
 }
 
 /* ===== Footer ===== */
