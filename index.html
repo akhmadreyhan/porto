@@ -9,6 +9,18 @@
 </head>
 <body>
 
+<!-- ===== PRELOADER ===== -->
+<div class="loader" id="loader" aria-hidden="true">
+  <span class="eye loader-eye"><svg viewBox="0 0 100 100" focusable="false">
+    <g class="eye-lid">
+      <circle cx="50" cy="50" r="48" fill="var(--ember)"/>
+      <circle class="eye-pupil" cx="50" cy="50" r="17" fill="var(--paper)"/>
+    </g>
+  </svg></span>
+  <span class="loader-text">hello!</span>
+</div>
+<noscript><style>.loader { display: none; }</style></noscript>
+
 <!-- ===== NAV ===== -->
 <header class="nav-wrap">
   <nav class="nav">
@@ -262,6 +274,31 @@
 </main>
 
 <script>
+// Preloader: show at least MIN ms, then lift the curtain and tell
+// the rest of the page the show can start
+(function () {
+  var loader = document.getElementById('loader');
+  if (!loader) return;
+  // measure the text so the eye can start exactly at screen center
+  var helloText = loader.querySelector('.loader-text');
+  if (helloText) {
+    loader.style.setProperty('--shift', ((helloText.offsetWidth + 12) / 2) + 'px');
+  }
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MIN = reduced ? 0 : 1600;
+  var t0 = performance.now();
+  function hide() {
+    var wait = Math.max(0, MIN - (performance.now() - t0));
+    setTimeout(function () {
+      loader.classList.add('loader-done');
+      document.dispatchEvent(new Event('loaderdone'));
+      setTimeout(function () { loader.remove(); }, 900);
+    }, wait);
+  }
+  if (document.readyState === 'complete') hide();
+  else window.addEventListener('load', hide);
+})();
+
 // Time-of-day greeting: 05-10 morning · 11-18 afternoon · 19-04 night
 (function () {
   var h = new Date().getHours();
@@ -284,7 +321,12 @@
   var target = { x: 0, y: 0 };
   var cur = { x: 0, y: 0 };
   ball.style.transform = 'translate(0px, 0px)'; // start aligned with the photo
-  setTimeout(function () { target.x = BASE.x; target.y = BASE.y; }, 600);
+  var kick = function () {
+    setTimeout(function () { target.x = BASE.x; target.y = BASE.y; }, 400);
+  };
+  // wait for the preloader curtain if it's there, so the slide-out isn't wasted behind it
+  if (document.getElementById('loader')) document.addEventListener('loaderdone', kick, { once: true });
+  else kick();
   window.addEventListener('mousemove', function (e) {
     var r = ball.getBoundingClientRect();
     var dx = e.clientX - (r.left + r.width / 2);
