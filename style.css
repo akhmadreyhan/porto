@@ -514,6 +514,8 @@ section { scroll-margin-top: 110px; }
 .review-card > p { color: #3d3a35; }
 
 /* ===== Certificates ===== */
+/* hidden hover previews must not widen the page on narrow screens */
+main { overflow-x: clip; }
 .cert-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
@@ -572,6 +574,7 @@ section { scroll-margin-top: 110px; }
 .cert-preview img {
   display: block;
   width: 100%;
+  height: auto;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -769,7 +772,7 @@ section { scroll-margin-top: 110px; }
   .xp-card .mono-tile { width: 64px; height: 64px; border-radius: 18px; font-size: 1rem; }
   .logo-strip { flex-wrap: wrap; }
   .footer-cols { flex-direction: column; gap: 34px; }
-  .footer-wordmark { white-space: normal; word-break: break-all; }
+  .footer-wordmark { font-size: 10vw; }
 }
 
 /* ===== Reduced motion ===== */
