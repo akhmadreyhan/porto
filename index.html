@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akhmad Reyhan Rustani — Data Science &amp; Machine Learning</title>
-<meta name="description" content="A Data Science graduate from Universitas Teknologi Yogyakarta who turns messy data into working AI products — chatbots, assistants, and maps people actually use.">
+<title>Akhmad Reyhan Rustani — AI Engineer</title>
+<meta name="description" content="AI engineer in Bogor, Indonesia. A Data Science graduate who turns messy data into working AI products like chatbots and assistants.">
 <link rel="canonical" href="https://akhmad-reyhan.netlify.app/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -15,367 +15,221 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script>
 </head>
 <body>
 
-<!-- ===== PRELOADER ===== -->
-<div class="loader" id="loader" aria-hidden="true">
-  <span class="eye loader-eye"><svg viewBox="0 0 100 100" focusable="false">
-    <g class="eye-lid">
-      <circle cx="50" cy="50" r="48" fill="var(--ember)"/>
-      <circle class="eye-pupil" cx="50" cy="50" r="17" fill="var(--paper)"/>
-    </g>
-  </svg></span>
-  <span class="loader-text">hello!</span>
-</div>
-<noscript><style>.loader { display: none; }</style></noscript>
-
-<!-- ===== NAV ===== -->
-<header class="nav-wrap">
-  <nav class="nav">
-    <a class="wordmark" href="#top">Akhmad Reyhan</a>
-    <div class="nav-links">
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#campus">Education</a>
-      <a href="#certificates">Certificates</a>
-    </div>
-    <a class="btn btn-ink" href="mailto:akhmadreyhan123@gmail.com">write to me</a>
-  </nav>
-</header>
-
 <main id="top">
 
-  <!-- ===== HERO ===== -->
-  <section class="hero">
-    <div class="hero-avatar">
-      <span class="eye hero-eye" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false">
-        <g class="eye-lid">
-          <circle cx="50" cy="50" r="48" fill="var(--ember)"/>
-          <circle class="eye-pupil" cx="50" cy="50" r="17" fill="var(--paper)"/>
-        </g>
-      </svg></span>
-      <div class="hero-photo photo" role="img" aria-label="Portrait of Akhmad Reyhan Rustani"></div>
-      <span class="hero-badge">open to work</span>
+  <!-- Opening: one field of green, the offer, and the eye rising from the foot -->
+  <section class="ts-broadside" lang="en">
+    <nav class="menu" data-ts-menu aria-label="Sections">
+      <a href="#top" rel="home">Akhmad Reyhan</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#certificates">Certificates</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <h1 class="title">I turn messy data into working AI products</h1>
+    <p class="context">AI engineer in Bogor, Indonesia. Open to work.</p>
+    <div class="work" aria-hidden="true">
+      <svg class="eye big-eye" viewBox="0 0 1000 1000" focusable="false">
+        <circle cx="500" cy="500" r="500" fill="var(--paper)"/>
+        <g class="eye-pupil"><circle class="eye-blink" cx="500" cy="235" r="150" fill="var(--ink)"/></g>
+      </svg>
     </div>
-    <p class="eyebrow">AI Engineer — Bogor, ID</p>
-    <h1>A Data Science graduate who turns messy data into <span class="hl">working AI products</span> like chatbots, assistants, and many more.</h1>
-    <div class="hero-cta">
-      <a class="btn btn-ember" href="mailto:akhmadreyhan123@gmail.com">Get in touch</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/akhmadreyhan/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </div>
-    <p class="hero-note">Selected work from internships &amp; campus projects, 2020 → now</p>
+    <div class="action"><a class="ts-button" href="mailto:akhmadreyhan123@gmail.com">Email me</a></div>
   </section>
 
-  <!-- ===== SKILLS MARQUEE ===== -->
-  <section class="marquee-band" id="skills" aria-label="Skills and tools">
-    <div class="mq" aria-hidden="false">
-      <div class="mq-track">
-        <!-- set A -->
-        <div class="mq-card c-mint"><span class="glyph">🐍</span><strong>Python</strong><em>daily driver</em></div>
-        <div class="mq-card c-lemon"><span class="glyph">📊</span><strong>EDA &amp; cleaning</strong><em>2,000+ data points</em></div>
-        <div class="mq-card c-sky"><span class="glyph">🔗</span><strong>LangChain</strong><em>chatbots &amp; RAG</em></div>
-        <div class="mq-card mq-photo"><div class="photo mq-photo-img"></div><em>that's me ↑</em></div>
-        <div class="mq-card c-lilac"><span class="glyph">🧠</span><strong>Scikit-Learn</strong><em>classic ML</em></div>
-        <div class="mq-card c-peach"><span class="glyph">🗄️</span><strong>ChromaDB</strong><em>vector store</em></div>
-        <div class="mq-card c-rose"><span class="glyph">🔶</span><strong>TensorFlow</strong><em>the basics</em></div>
-        <!-- set B (duplicate for seamless loop) -->
-        <div class="mq-card c-mint" aria-hidden="true"><span class="glyph">🐍</span><strong>Python</strong><em>daily driver</em></div>
-        <div class="mq-card c-lemon" aria-hidden="true"><span class="glyph">📊</span><strong>EDA &amp; cleaning</strong><em>2,000+ data points</em></div>
-        <div class="mq-card c-sky" aria-hidden="true"><span class="glyph">🔗</span><strong>LangChain</strong><em>chatbots &amp; RAG</em></div>
-        <div class="mq-card mq-photo" aria-hidden="true"><div class="photo mq-photo-img"></div><em>that's me ↑</em></div>
-        <div class="mq-card c-lilac" aria-hidden="true"><span class="glyph">🧠</span><strong>Scikit-Learn</strong><em>classic ML</em></div>
-        <div class="mq-card c-peach" aria-hidden="true"><span class="glyph">🗄️</span><strong>ChromaDB</strong><em>vector store</em></div>
-        <div class="mq-card c-rose" aria-hidden="true"><span class="glyph">🔶</span><strong>TensorFlow</strong><em>the basics</em></div>
+  <div class="ts-flow">
+
+    <!-- Now -->
+    <section class="now" aria-labelledby="now-h">
+      <img class="portrait" src="assets/portrait.jpg" width="460" height="613" alt="Akhmad Reyhan Rustani standing in front of a textured wall">
+      <h2 class="heading" id="now-h">Currently a Junior AI Engineer at Jelajah Data Semesta</h2>
+      <p class="context">Building a customer-support chatbot for Balifiber and an OpenClaw-inspired personal assistant.</p>
+    </section>
+
+    <!-- Project one, close up -->
+    <section class="project-rag" id="projects" aria-labelledby="rag-h">
+      <h2 class="heading" id="rag-h">RAG-pdf answers questions from a PDF</h2>
+      <p class="context">The script reads a PDF, cleans the text and stores it in ChromaDB. Google Gemini then answers from the document's actual content, in the language of the question.</p>
+      <ol class="steps">
+        <li><strong>Extract.</strong> PyMuPDF4LLM reads the PDF as text.</li>
+        <li><strong>Clean.</strong> Regular expressions remove emails, links, page numbers and author lines.</li>
+        <li><strong>Chunk.</strong> Every five sentences become one chunk.</li>
+        <li><strong>Embed and store.</strong> all-MiniLM-L6-v2 turns each chunk into a vector. ChromaDB keeps them.</li>
+        <li><strong>Answer.</strong> The three closest chunks go to Gemini 2.5 Flash with the question.</li>
+      </ol>
+      <figure class="code">
+        <pre tabindex="0"><code>def split_chunk(txt):
+    chunk = []
+    current_chunk = []
+
+    sentences = rr.split(r"(?&lt;=[.?!])\s+", txt)
+    for sentence in sentences:
+        if not sentence.strip():
+            continue
+
+        current_chunk.append(sentence)
+
+        if len(current_chunk) == 5:
+            chunk.append(" ".join(current_chunk))
+            current_chunk = []
+
+    if current_chunk:
+        chunk.append(" ".join(current_chunk))
+
+    return chunk</code></pre>
+        <figcaption>The chunking step, from rag-books.py</figcaption>
+      </figure>
+      <p class="action"><a class="text-link" href="https://github.com/akhmadreyhan/RAG-pdf" target="_blank" rel="noopener">Read RAG-pdf on GitHub</a></p>
+    </section>
+
+    <!-- Project two, pulled back -->
+    <section class="project-yt" aria-labelledby="yt-h">
+      <h2 class="heading" id="yt-h">ytmusicMCP lets an AI assistant look up songs</h2>
+      <div class="context">
+        <p>A Model Context Protocol server, written in Python, that gathers song information by crawling YouTube Music. Any MCP-capable assistant can look up tracks on demand.</p>
+        <p><a class="text-link" href="https://github.com/akhmadreyhan/ytmusicMCP" target="_blank" rel="noopener">See ytmusicMCP on GitHub</a></p>
       </div>
-    </div>
-    <div class="mq mq-reverse">
-      <div class="mq-track">
-        <!-- set A -->
-        <div class="mq-card c-peach"><span class="glyph">⚙️</span><strong>RapidMiner</strong><em>certified ×2</em></div>
-        <div class="mq-card c-sky"><span class="glyph">💬</span><strong>NLP</strong><em>special interest</em></div>
-        <div class="mq-card c-mint"><span class="glyph">👁️</span><strong>Computer Vision</strong><em>special interest</em></div>
-        <div class="mq-card c-ember"><span class="glyph">✳</span><strong>GPA 3.83</strong><em>Bachelor's degree</em></div>
-        <div class="mq-card c-lilac"><span class="glyph">🐬</span><strong>MySQL</strong><em>database mgmt</em></div>
-        <div class="mq-card c-lemon"><span class="glyph">🗺️</span><strong>Interactive maps</strong><em>geo projects</em></div>
-        <div class="mq-card c-rose"><span class="glyph">📑</span><strong>Word &amp; PowerPoint</strong><em>office suite</em></div>
-        <!-- set B (duplicate for seamless loop) -->
-        <div class="mq-card c-peach" aria-hidden="true"><span class="glyph">⚙️</span><strong>RapidMiner</strong><em>certified ×2</em></div>
-        <div class="mq-card c-sky" aria-hidden="true"><span class="glyph">💬</span><strong>NLP</strong><em>special interest</em></div>
-        <div class="mq-card c-mint" aria-hidden="true"><span class="glyph">👁️</span><strong>Computer Vision</strong><em>special interest</em></div>
-        <div class="mq-card c-ember" aria-hidden="true"><span class="glyph">✳</span><strong>GPA 3.83</strong><em>Bachelor's degree</em></div>
-        <div class="mq-card c-lilac" aria-hidden="true"><span class="glyph">🐬</span><strong>MySQL</strong><em>database mgmt</em></div>
-        <div class="mq-card c-lemon" aria-hidden="true"><span class="glyph">🗺️</span><strong>Interactive maps</strong><em>geo projects</em></div>
-        <div class="mq-card c-rose" aria-hidden="true"><span class="glyph">📑</span><strong>Word &amp; PowerPoint</strong><em>office suite</em></div>
+    </section>
+
+    <!-- Skills -->
+    <section class="skills" id="skills" aria-labelledby="skills-h">
+      <h2 class="heading" id="skills-h">What I work with</h2>
+      <dl class="records">
+        <div><dt>Every day</dt><dd><b>Python</b></dd></div>
+        <div><dt>LLM apps</dt>
+          <dd><b>LangChain</b> for chatbots and RAG</dd>
+          <dd><b>ChromaDB</b> as the vector store</dd></div>
+        <div><dt>Machine learning</dt>
+          <dd><b>Scikit-Learn</b> for classic ML</dd>
+          <dd><b>TensorFlow</b>, the basics</dd>
+          <dd><b>NLP</b> and <b>Computer Vision</b>, special interests</dd></div>
+        <div><dt>Data</dt>
+          <dd><b>EDA and cleaning</b>, 2,000+ data points</dd>
+          <dd><b>MySQL</b> for database management</dd>
+          <dd><b>RapidMiner</b>, certified twice</dd>
+          <dd><b>Interactive maps</b> for geo projects</dd></div>
+        <div><dt>Office</dt><dd><b>Word</b> and <b>PowerPoint</b></dd></div>
+      </dl>
+    </section>
+
+    <!-- Education -->
+    <section class="education" id="education" aria-labelledby="edu-h">
+      <h2 class="heading" id="edu-h">Education</h2>
+      <p class="gpa"><span class="figure">3.83</span> <span class="unit">GPA out of 4.00</span></p>
+      <div class="school uty">
+        <h3>Universitas Teknologi Yogyakarta</h3>
+        <p class="when">Bachelor's in Data Science, September 2021 to August 2025</p>
+        <p>Focused on Machine Learning, Computer Vision, and Natural Language Processing.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== NOW BANNER ===== -->
-  <section class="now">
-    <div class="now-card">
-      <div class="now-copy">
-        <span class="pill">NOW</span>
-        <h2>Currently: Junior AI Engineer at Jelajah Data Semesta</h2>
-        <p>Building a customer-support chatbot for Balifiber and an OpenClaw-inspired personal assistant.</p>
-      </div>
-      <a class="now-arrow" href="#projects" aria-label="See what I've built">→</a>
-    </div>
-  </section>
-
-  <!-- ===== PROJECTS ===== -->
-  <section class="section" id="projects">
-    <div class="section-head">
-      <h2>Things I've <b>built</b></h2>
-      <p>Using agentic tools to help LLMs reach knowledge beyond their training. Code lives on GitHub.</p>
-    </div>
-
-    <div class="xp-list">
-      <article class="xp-card">
-        <div class="mono-tile t-ember">YT</div>
-        <div class="xp-body">
-          <div class="xp-top">
-            <h3>ytmusicMCP</h3>
-            <a class="date repo-link" href="https://github.com/akhmadreyhan/ytmusicMCP" target="_blank" rel="noopener">GITHUB ↗</a>
-          </div>
-          <p class="xp-org">MCP server for YouTube Music</p>
-          <ul>
-            <li>Built a Model Context Protocol (MCP) server that gathers song information by crawling YouTube Music. So any MCP-capable AI assistant can look up tracks on demand.</li>
-            <li>Turns raw YouTube Music pages into structured song data that LLMs can reason over, bridging conversational AI and live music metadata.</li>
-          </ul>
-          <div class="chips"><span>Python</span><span>MCP</span><span>Web Crawling</span><span>YouTube Music</span></div>
-        </div>
-      </article>
-
-      <article class="xp-card">
-        <div class="mono-tile t-sky">RAG</div>
-        <div class="xp-body">
-          <div class="xp-top">
-            <h3>RAG-pdf</h3>
-            <a class="date repo-link" href="https://github.com/akhmadreyhan/RAG-pdf" target="_blank" rel="noopener">GITHUB ↗</a>
-          </div>
-          <p class="xp-org">Chat with your PDFs</p>
-          <ul>
-            <li>Converts any PDF into a Retrieval-Augmented Generation pipeline. Documents are chunked, embedded, and stored in ChromaDB for semantic search.</li>
-            <li>Wired up Google Gemini to answer natural-language questions grounded in the document's actual content, instead of hallucinating from thin air.</li>
-          </ul>
-          <div class="chips"><span>Python</span><span>ChromaDB</span><span>Gemini</span><span>RAG</span></div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <div class="divider" aria-hidden="true"><svg viewBox="0 0 84 12" focusable="false"><path d="M2 6 Q 7 1 12 6 T 22 6 T 32 6 T 42 6 T 52 6 T 62 6 T 72 6 T 82 6 T 92 6 T 102 6 T 112 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-
-  <!-- ===== EDUCATION ===== -->
-  <section class="section" id="campus">
-    <div class="section-head">
-      <h2>Education</h2>
-      <p>From high school to university.</p>
-    </div>
-
-    <div class="masonry">
-      <article class="review-card">
-        <div class="review-head">
-          <div class="mono-tile sm t-lilac">UTY</div>
-          <div>
-            <strong>Universitas Teknologi Yogyakarta</strong>
-            <span>Bachelor's in Data Science · SEP 2021 — AUG 2025</span>
-          </div>
-          <span class="badge-ember">GPA 3.83</span>
-        </div>
-        <p>Graduated with a GPA of 3.83 out of 4.00. Focused on Machine Learning, Computer Vision, and Natural Language Processing.</p>
-      </article>
-
-      <article class="review-card">
-        <div class="review-head">
-          <div class="mono-tile sm t-lilac">SMK</div>
-          <div>
-            <strong>SMK Negeri 1 Cibinong</strong>
-            <span>Software Engineering · AUG 2018 — JUL 2021</span>
-          </div>
-        </div>
+      <div class="school smk">
+        <h3>SMK Negeri 1 Cibinong</h3>
+        <p class="when">Software Engineering, August 2018 to July 2021</p>
         <p>Started learning programming and software development fundamentals.</p>
-      </article>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section class="certificates" id="certificates" aria-labelledby="cert-h">
+      <h2 class="heading" id="cert-h">Training and certificates</h2>
+      <figure class="cert c1">
+        <img src="assets/certs/rapidminer-data-engineering.jpg" width="1000" height="563" loading="lazy" alt="RapidMiner Data Engineering Professional Certification awarded to Akhmad Reyhan Rustani">
+        <figcaption><b>Data Engineering Professional Certification</b>, RapidMiner. Data pipeline workflows, large-scale processing, and data management optimization.</figcaption>
+      </figure>
+      <figure class="cert c2">
+        <img src="assets/certs/rapidminer-machine-learning.jpg" width="1000" height="563" loading="lazy" alt="RapidMiner Machine Learning Professional Certification awarded to Akhmad Reyhan Rustani">
+        <figcaption><b>Machine Learning Certification</b>, RapidMiner. Supervised and unsupervised learning algorithms, applied to real ML models.</figcaption>
+      </figure>
+      <figure class="cert c3">
+        <img src="assets/certs/training-of-teachers.jpg" width="1000" height="707" loading="lazy" alt="Certificate of Speaker for a Training of Teachers on coding and AI, dated April 30, 2025">
+        <figcaption><b>Training of Teachers: Coding and AI</b>, Educourse with Telkom Indonesia. Speaker for a Training of Teachers on coding and AI for high schools in Sleman Regency.</figcaption>
+      </figure>
+    </section>
+
+  </div>
+
+  <!-- Contact -->
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-inner">
+      <h2 class="contact-lead" id="contact-h">Interested? Let me know.</h2>
+      <a class="mail" href="mailto:akhmadreyhan123@gmail.com">akhmadreyhan123@gmail.com</a>
+      <ul class="elsewhere" aria-label="Elsewhere">
+        <li><a href="https://www.linkedin.com/in/akhmadreyhan/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/akhmadreyhan" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://wa.me/628973514545" target="_blank" rel="noopener">WhatsApp</a></li>
+      </ul>
+      <p class="sign-off" aria-hidden="true">thank you, and <br>good <span id="greeting">morning</span>.<span class="eye"><svg viewBox="0 0 100 100" focusable="false">
+        <circle cx="50" cy="50" r="48" fill="var(--green)"/>
+        <g class="eye-pupil"><circle class="eye-blink" cx="50" cy="50" r="17" fill="var(--paper)"/></g>
+      </svg></span></p>
+      <footer class="base">© 2026 Akhmad Reyhan Rustani, Bogor, Indonesia</footer>
     </div>
   </section>
-
-  <div class="divider" aria-hidden="true"><svg viewBox="0 0 84 12" focusable="false"><path d="M2 6 Q 7 1 12 6 T 22 6 T 32 6 T 42 6 T 52 6 T 62 6 T 72 6 T 82 6 T 92 6 T 102 6 T 112 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-
-  <!-- ===== CERTIFICATES ===== -->
-  <section class="section" id="certificates">
-    <div class="section-head">
-      <h2>Training &amp; <b>certificates</b></h2>
-      <p>Certifications and trainings collected along the way like pipelines, models, and a bit of teaching.</p>
-    </div>
-
-    <div class="cert-grid">
-      <article class="cert-card" tabindex="0">
-        <div class="cert-top c-lemon"><span class="glyph">🛠️</span></div>
-        <div class="cert-body">
-          <span class="cert-issuer">RAPIDMINER</span>
-          <h3>Data Engineering Professional Certification</h3>
-          <p>Data pipeline workflows, large-scale processing, and data management optimization.</p>
-        </div>
-        <figure class="cert-preview" aria-hidden="true">
-          <img src="assets/certs/rapidminer-data-engineering.jpg" alt="" loading="lazy" width="1000" height="563">
-        </figure>
-      </article>
-
-      <article class="cert-card" tabindex="0">
-        <div class="cert-top c-mint"><span class="glyph">🤖</span></div>
-        <div class="cert-body">
-          <span class="cert-issuer">RAPIDMINER</span>
-          <h3>Machine Learning Certification</h3>
-          <p>Supervised and unsupervised learning algorithms, applied to real ML models.</p>
-        </div>
-        <figure class="cert-preview" aria-hidden="true">
-          <img src="assets/certs/rapidminer-machine-learning.jpg" alt="" loading="lazy" width="1000" height="563">
-        </figure>
-      </article>
-
-      <article class="cert-card" tabindex="0">
-        <div class="cert-top c-lilac"><span class="glyph">🎓</span></div>
-        <div class="cert-body">
-          <span class="cert-issuer">EDUCOURSE × TELKOM INDONESIA</span>
-          <h3>Training of Teachers: Coding &amp; AI</h3>
-          <p>Speaker for a Training of Teachers on coding &amp; AI for high schools in Sleman Regency.</p>
-        </div>
-        <figure class="cert-preview" aria-hidden="true">
-          <img src="assets/certs/training-of-teachers.jpg" alt="" loading="lazy" width="1000" height="707">
-        </figure>
-      </article>
-    </div>
-  </section>
-
-  <!-- ===== FOOTER ===== -->
-  <footer class="footer" id="contact">
-    <div class="footer-inner">
-      <p class="footer-lead">Interested? Let me know!</p>
-      <a class="btn btn-ember footer-mail" href="mailto:akhmadreyhan123@gmail.com">akhmadreyhan123@gmail.com</a>
-
-      <div class="footer-cols">
-        <div class="footer-col">
-          <span class="footer-label">MENU</span>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#campus">Education</a>
-          <a href="#certificates">Certificates</a>
-        </div>
-        <div class="footer-col">
-          <span class="footer-label">ELSEWHERE</span>
-          <a href="https://www.linkedin.com/in/akhmadreyhan/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a href="https://github.com/akhmadreyhan" target="_blank" rel="noopener">GitHub ↗</a>
-          <a href="mailto:akhmadreyhan123@gmail.com">Email</a>
-          <a href="https://wa.me/628973514545" target="_blank" rel="noopener">WhatsApp ↗</a>
-        </div>
-      </div>
-
-      <div class="footer-wordmark" aria-hidden="true">thank you, and <br> good <span id="greeting">morning</span>.<span class="eye"><svg viewBox="0 0 100 100" focusable="false">
-        <g class="eye-lid">
-          <circle cx="50" cy="50" r="48" fill="var(--ember)"/>
-          <circle class="eye-pupil" cx="50" cy="50" r="17" fill="var(--paper)"/>
-        </g>
-      </svg></span></div>
-      <div class="footer-base">
-        <span>© 2026 Akhmad Reyhan Rustani — Bogor, Indonesia</span>
-      </div>
-    </div>
-  </footer>
 
 </main>
 
 <script>
-// Preloader: show at least MIN ms, then lift the curtain and tell
-// the rest of the page the show can start
-(function () {
-  var loader = document.getElementById('loader');
-  if (!loader) return;
-  // measure the text so the eye can start exactly at screen center
-  var helloText = loader.querySelector('.loader-text');
-  if (helloText) {
-    loader.style.setProperty('--shift', ((helloText.offsetWidth + 12) / 2) + 'px');
-  }
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MIN = reduced ? 0 : 1600;
-  var t0 = performance.now();
-  function hide() {
-    var wait = Math.max(0, MIN - (performance.now() - t0));
-    setTimeout(function () {
-      loader.classList.add('loader-done');
-      document.dispatchEvent(new Event('loaderdone'));
-      setTimeout(function () { loader.remove(); }, 900);
-    }, wait);
-  }
-  if (document.readyState === 'complete') hide();
-  else window.addEventListener('load', hide);
-})();
-
 // Time-of-day greeting: 05-10 morning · 11-18 afternoon · 19-04 night
 (function () {
   var h = new Date().getHours();
-  var word = (h >= 5 && h <= 10) ? 'morning'
-           : (h >= 11 && h <= 18) ? 'afternoon'
-           : 'night';
-  document.getElementById('greeting').textContent = word;
+  document.getElementById('greeting').textContent =
+    (h >= 5 && h <= 10) ? 'morning' : (h >= 11 && h <= 18) ? 'afternoon' : 'night';
 })();
 
-// Hero eyeball: starts flush behind the photo, slides out on load,
-// then keeps drifting toward the cursor
+// Eyes follow the cursor. Without a mouse, the big eye looks down as the page scrolls.
 (function () {
-  var ball = document.querySelector('.hero-eye');
-  if (!ball) return;
-  var BASE = { x: 32, y: 8 };   // resting offset (matches the CSS fallback)
-  var SWAY = 14;                // how far it drifts toward the cursor
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    return; // fallback transform in CSS already puts it at rest
-  }
-  var target = { x: 0, y: 0 };
-  var cur = { x: 0, y: 0 };
-  ball.style.transform = 'translate(0px, 0px)'; // start aligned with the photo
-  var kick = function () {
-    setTimeout(function () { target.x = BASE.x; target.y = BASE.y; }, 400);
-  };
-  // wait for the preloader curtain if it's there, so the slide-out isn't wasted behind it
-  if (document.getElementById('loader')) document.addEventListener('loaderdone', kick, { once: true });
-  else kick();
-  window.addEventListener('mousemove', function (e) {
-    var r = ball.getBoundingClientRect();
-    var dx = e.clientX - (r.left + r.width / 2);
-    var dy = e.clientY - (r.top + r.height / 2);
-    var dist = Math.hypot(dx, dy) || 1;
-    var reach = Math.min(1, dist / 480);
-    target.x = BASE.x + (dx / dist) * SWAY * reach;
-    target.y = BASE.y + (dy / dist) * SWAY * reach;
-  }, { passive: true });
-  (function tick() {
-    cur.x += (target.x - cur.x) * 0.07;
-    cur.y += (target.y - cur.y) * 0.07;
-    ball.style.transform = 'translate(' + cur.x + 'px, ' + cur.y + 'px)';
-    requestAnimationFrame(tick);
-  })();
-})();
-
-// Eyes follow the cursor (pupil stays inside the eyeball)
-(function () {
-  var eyes = document.querySelectorAll('.eye');
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var eyes = [].map.call(document.querySelectorAll('.eye'), function (eye) {
+    var big = eye.classList.contains('big-eye');
+    return {
+      el: eye, pupil: eye.querySelector('.eye-pupil'), big: big,
+      // travel in viewBox units, and where the pupil rests inside the eye (0..1)
+      mx: big ? 250 : 26, my: big ? 70 : 26, ox: 0.5, oy: big ? 0.235 : 0.5,
+      x: 0, y: 0, tx: 0, ty: 0
+    };
+  });
   if (!eyes.length) return;
-  var MAX = 26; // max pupil travel, in SVG viewBox units (eye r=48, pupil r=17)
-  window.addEventListener('mousemove', function (e) {
-    eyes.forEach(function (eye) {
-      var pupil = eye.querySelector('.eye-pupil');
-      if (!pupil) return;
-      pupil.style.animation = 'none'; // stop idle wander once a real cursor shows up
-      var r = eye.getBoundingClientRect();
-      var dx = e.clientX - (r.left + r.width / 2);
-      var dy = e.clientY - (r.top + r.height / 2);
-      var dist = Math.hypot(dx, dy) || 1;
-      var reach = Math.min(1, dist / 240); // look harder the closer the cursor is
-      pupil.style.transform =
-        'translate(' + (dx / dist) * MAX * reach + 'px,' + (dy / dist) * MAX * reach + 'px)';
+  var live = false, frame = 0;
+  function tick() {
+    frame = 0;
+    var moving = false;
+    eyes.forEach(function (e) {
+      e.x += (e.tx - e.x) * 0.16; e.y += (e.ty - e.y) * 0.16;
+      if (Math.abs(e.tx - e.x) + Math.abs(e.ty - e.y) > 0.05) moving = true;
+      e.pupil.style.transform = 'translate(' + e.x.toFixed(2) + 'px,' + e.y.toFixed(2) + 'px)';
     });
+    if (moving) frame = requestAnimationFrame(tick);
+  }
+  function wake() {
+    if (!live) { live = true; eyes.forEach(function (e) { e.pupil.style.animation = 'none'; }); }
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+  window.addEventListener('mousemove', function (ev) {
+    eyes.forEach(function (e) {
+      var r = e.el.getBoundingClientRect();
+      var dx = ev.clientX - (r.left + r.width * e.ox);
+      var dy = ev.clientY - (r.top + r.height * e.oy);
+      var dist = Math.hypot(dx, dy) || 1;
+      var reach = Math.min(1, dist / (e.big ? 520 : 240));
+      e.tx = dx / dist * e.mx * reach; e.ty = dy / dist * e.my * reach;
+    });
+    wake();
   }, { passive: true });
+  if (window.matchMedia('(hover: none)').matches) {
+    var big = eyes.filter(function (e) { return e.big; })[0];
+    if (big) window.addEventListener('scroll', function () {
+      big.tx = 0; big.ty = Math.min(1, window.scrollY / 320) * big.my;
+      wake();
+    }, { passive: true });
+  }
 })();
 </script>
 </body>
