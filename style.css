@@ -1,6 +1,6 @@
 /* ==========================================================
    Akhmad Reyhan — portfolio
-   Black on white, one grotesque, hairline rules. Green only in the eye.
+   Black on white, one grotesque, hairline rules.
    Type: Instrument Sans; Caveat for the handwritten note.
    The folding menu (menu.js and its rules) comes from Taste Skill 2.6 (MIT).
    ========================================================== */
@@ -11,7 +11,7 @@
   --faint: #BDB9B1;
   --line: #DCD9D2;
   --stone: #ECE9E2;
-  --green: #0E7A4E;
+  --mid: #C5C2B9;
   --side: clamp(1rem, 2.2vw, 2.5rem);
   --sans: "Instrument Sans", system-ui, sans-serif;
   --hand: "Caveat", "Segoe Print", cursive;
@@ -207,7 +207,7 @@ main { overflow-x: clip; }
 @media (hover: hover) { .tile:hover .ground img { transform: scale(1.06); } }
 .t-ink .ground { background: var(--ink); }
 .t-stone .ground { background: var(--stone); }
-.t-green .ground { background: var(--green); }
+.t-grey .ground { background: var(--mid); }
 .tile > p { padding-block-start: .9rem; color: var(--grey); max-inline-size: 40ch; }
 
 /* Projects (hidden for now, styled for when they return) */
