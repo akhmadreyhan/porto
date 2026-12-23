@@ -71,7 +71,7 @@ main { overflow-x: clip; }
 /* ===== Opening ===== */
 .hero { position: relative; padding: clamp(.5rem, 2vw, 2rem) var(--side) 0; }
 .statement {
-  font-size: clamp(2.5rem, 8.4vw, 10.5rem);
+  font-size: clamp(2.5rem, 8vw, 10rem);
   font-weight: 500;
   letter-spacing: -0.048em;
   line-height: 1.12;
@@ -88,7 +88,7 @@ main { overflow-x: clip; }
   position: absolute;
   z-index: 2;
   inset-block-start: 50%;
-  inset-inline-start: 27.2%;
+  inset-inline-start: 25%;
   inline-size: 20vw;
   padding: .8vw .8vw 0;
   background: #fff;
@@ -238,7 +238,7 @@ main { overflow-x: clip; }
 
 /* ===== Phones ===== */
 @media (max-width: 760px) {
-  .statement { font-size: 11.4vw; line-height: 1.16; }
+  .statement { font-size: 10.4vw; line-height: 1.18; }
   .polaroid { position: static; inline-size: min(62vw, 16rem); margin: 1.75rem auto 0; padding: 2.2vw 2.2vw 0; transform: rotate(-3deg); }
   .polaroid figcaption { font-size: 1.6rem; }
   .hero-foot { grid-template-columns: 1fr; gap: .2rem; padding-block-start: 1.5rem; }
